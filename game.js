@@ -481,7 +481,7 @@ $('fullscreen').onclick = async () => {
   try { if (document.fullscreenElement) await document.exitFullscreen(); else if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); else status('이 브라우저는 전체화면을 지원하지 않아요. 홈 화면에 추가해 실행해보세요.'); }
   catch { status('전체화면을 열 수 없어요. 브라우저의 전체화면 기능을 사용해주세요.'); }
 };
-document.addEventListener('fullscreenchange',()=> { $('fullscreen').textContent=document.fullscreenElement?'화면 축소 ⛶':'전체화면 ⛶'; $('fullscreen').setAttribute('aria-label',document.fullscreenElement?'전체화면 끄기':'전체화면 켜기'); resize(); });
+document.addEventListener('fullscreenchange',()=> { $('fullscreen').textContent=document.fullscreenElement?'화면 축소 ⛶':'전체화면 ⛶'; $('fullscreen').setAttribute('aria-label',document.fullscreenElement?'전체화면 끄기':'전체화면 켜기'); $('fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement)); resize(); });
 let installPrompt;
 window.addEventListener('beforeinstallprompt', e=> { e.preventDefault(); installPrompt=e; });
 window.addEventListener('appinstalled',()=> { installPrompt=null; $('install').textContent='설치됨'; });
